@@ -1,0 +1,191 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #222; }
+
+/* ===== Целевая страница с фоновым изображением ===== */
+.landing-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.landing-page.fade-out { display: none; }
+
+.background-image {
+  position: absolute;
+  inset: 0;
+  background-color: #2e5e3a; /* запасной цвет, пока картинка грузится */
+  background-image: url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1600');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: brightness(0.55);
+  z-index: 0;
+}
+
+.landing-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 48px;
+  align-items: center;
+  max-width: 1100px;
+  padding: 40px;
+  color: #fff;
+}
+.landing-left { flex: 1; text-align: center; }
+.landing-left h1 { font-size: 3rem; margin: 0 0 12px; }
+.landing-left p { font-size: 1.4rem; margin: 12px 0 28px; }
+.divider { width: 80px; height: 3px; background: #4caf50; margin: 0 auto; }
+.landing-right { flex: 1; }
+
+.get-started-button {
+  background: #4caf50;
+  color: #fff;
+  border: none;
+  padding: 14px 36px;
+  font-size: 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.get-started-button:hover { background: #3e8e41; }
+
+.about-us {
+  background: rgba(0, 0, 0, 0.45);
+  padding: 24px;
+  border-radius: 12px;
+  line-height: 1.6;
+}
+.about-us h2 { margin-top: 0; color: #a5d6a7; }
+
+@media (max-width: 800px) {
+  .landing-content { flex-direction: column; gap: 24px; }
+  .landing-left h1 { font-size: 2.2rem; }
+}
+
+/* ===== Навигационная панель ===== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #2e7d32;
+  color: #fff;
+  padding: 12px 24px;
+}
+.navbar-brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.navbar-brand h3 { margin: 0; }
+.navbar-brand small { opacity: 0.85; }
+.navbar-links { display: flex; align-items: center; gap: 28px; }
+.navbar-links a { color: #fff; text-decoration: none; font-size: 1.15rem; cursor: pointer; }
+.navbar-links a:hover { text-decoration: underline; }
+.cart-link { position: relative; display: inline-flex; align-items: center; }
+.cart-icon { font-size: 2rem; }
+.cart-count {
+  position: absolute;
+  top: -6px;
+  right: -12px;
+  background: #fff;
+  color: #2e7d32;
+  border-radius: 50%;
+  min-width: 24px;
+  height: 24px;
+  line-height: 24px;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+/* ===== Список растений ===== */
+.product-container { padding: 20px 40px 60px; }
+.category-title {
+  text-align: center;
+  border-bottom: 2px solid #2e7d32;
+  padding-bottom: 8px;
+  margin-top: 36px;
+  color: #2e7d32;
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+}
+.product-card {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.product-card img { width: 100%; height: 180px; object-fit: cover; border-radius: 8px; }
+.product-title { margin: 12px 0 6px; }
+.product-description { flex: 1; color: #555; font-size: 0.95rem; }
+.product-cost { font-weight: bold; color: #2e7d32; font-size: 1.15rem; margin: 8px 0; }
+.product-button {
+  background: #2e7d32;
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.product-button:hover { background: #1b5e20; }
+.product-button.added-to-cart, .product-button:disabled { background: #9e9e9e; cursor: not-allowed; }
+
+/* ===== Корзина ===== */
+.cart-container { max-width: 900px; margin: 0 auto; padding: 20px 40px 60px; }
+.total_cart_amount { text-align: center; color: #2e7d32; }
+.cart-empty { text-align: center; color: #777; }
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid #ddd;
+  padding: 16px 0;
+}
+.cart-item-image { width: 110px; height: 110px; object-fit: cover; border-radius: 8px; }
+.cart-item-details { flex: 1; }
+.cart-item-name { margin: 0 0 6px; }
+.cart-item-cost, .cart-item-total { margin: 6px 0; }
+.cart-item-total { font-weight: bold; }
+.cart-item-quantity { display: flex; align-items: center; gap: 12px; }
+.cart-item-button {
+  width: 34px;
+  height: 34px;
+  font-size: 1.2rem;
+  border: 1px solid #2e7d32;
+  background: #fff;
+  color: #2e7d32;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.cart-item-button:hover { background: #e8f5e9; }
+.cart-item-quantity-value { min-width: 24px; text-align: center; font-weight: bold; }
+.cart-item-delete {
+  background: #c62828;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.cart-item-delete:hover { background: #8e0000; }
+.cart-actions { margin-top: 28px; display: flex; justify-content: center; gap: 16px; }
+.get-started-button1 {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #fff;
+  font-size: 1rem;
+  background: #1565c0;
+}
+.get-started-button1.checkout { background: #2e7d32; }
+.get-started-button1:hover { opacity: 0.9; }
